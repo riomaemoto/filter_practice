@@ -1,5 +1,6 @@
 "use client";
 
+import * as Slider from "@radix-ui/react-slider";
 import { useEffect, useState } from "react";
 
 interface Product {
@@ -13,7 +14,7 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [category, setCategory] = useState("");
   const [min, setMin] = useState("0");
-  const [max, setMax] = useState("200");
+  const [max, setMax] = useState("10000000");
   const [keyword, setKeyword] = useState("");
 
   useEffect(() => {
@@ -51,35 +52,60 @@ export default function ProductsPage() {
 
         {/* Price Range */}
         <div className="space-y-2">
-          <label className="block font-medium">
-            Price: ${min} - ${max}
-          </label>
+          <label className="block font-medium">Price Range</label>
 
-          {/* Min slider */}
-          <input
-            type="range"
-            min={0}
-            max={200}
-            value={min}
-            onChange={(e) => {
-              const val = e.target.value;
-              if (Number(val) <= Number(max)) setMin(val);
-            }}
-            className="w-full h-2 bg-gray-200 rounded-lg accent-blue-500"
-          />
+          {/* Price input fields */}
+          <div className="flex gap-2 items-center">
+            <input
+              type="number"
+              className="w-full border rounded p-1"
+              placeholder="Min"
+              value={min}
+              onChange={(e) => setMin(e.target.value)}
+              onBlur={(e) => {
+                const val = Number(e.target.value);
+                if (val < 0) setMin("0");
+                else if (val > Number(max)) setMin(max);
+              }}
+            />
+            <span>-</span>
+            <input
+              type="number"
+              className="w-full border rounded p-1"
+              placeholder="Max"
+              value={max}
+              onChange={(e) => setMax(e.target.value)}
+              onBlur={(e) => {
+                const val = Number(e.target.value);
+                if (val > 10000000) setMax("10000000");
+                else if (val < Number(min)) setMax(min);
+              }}
+            />
+          </div>
 
-          {/* Max slider */}
-          <input
-            type="range"
+          <Slider.Root
+            className="relative flex items-center select-none touch-none w-full h-5"
             min={0}
-            max={200}
-            value={max}
-            onChange={(e) => {
-              const val = e.target.value;
-              if (Number(val) >= Number(min)) setMax(val);
+            max={10000000}
+            step={1000}
+            value={[Number(min) || 0, Number(max) || 10000000]}
+            onValueChange={(val) => {
+              setMin(val[0].toString());
+              setMax(val[1].toString());
             }}
-            className="w-full h-2 bg-gray-200 rounded-lg accent-blue-500"
-          />
+          >
+            <Slider.Track className="bg-gray-300 relative grow h-1 rounded-full">
+              <Slider.Range className="absolute bg-blue-500 h-full rounded-full" />
+            </Slider.Track>
+
+            {/* Car thumbs */}
+            <Slider.Thumb className="block w-8 h-8 flex items-center justify-center cursor-pointer focus:outline-none -ml-6">
+              🚗
+            </Slider.Thumb>
+            <Slider.Thumb className="block w-8 h-8 flex items-center justify-center cursor-pointer focus:outline-none -mr-6">
+              🚗
+            </Slider.Thumb>
+          </Slider.Root>
         </div>
 
         <div>
