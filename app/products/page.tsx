@@ -12,8 +12,8 @@ interface Product {
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [category, setCategory] = useState("");
-  const [min, setMin] = useState("");
-  const [max, setMax] = useState("");
+  const [min, setMin] = useState("0");
+  const [max, setMax] = useState("200");
   const [keyword, setKeyword] = useState("");
 
   useEffect(() => {
@@ -49,23 +49,36 @@ export default function ProductsPage() {
           </select>
         </div>
 
-        <div>
-          <label>Min Price</label>
-          <input
-            type="number"
-            className="w-full border rounded p-1"
-            value={min}
-            onChange={(e) => setMin(e.target.value)}
-          />
-        </div>
+        {/* Price Range */}
+        <div className="space-y-2">
+          <label className="block font-medium">
+            Price: ${min} - ${max}
+          </label>
 
-        <div>
-          <label>Max Price</label>
+          {/* Min slider */}
           <input
-            type="number"
-            className="w-full border rounded p-1"
+            type="range"
+            min={0}
+            max={200}
+            value={min}
+            onChange={(e) => {
+              const val = e.target.value;
+              if (Number(val) <= Number(max)) setMin(val);
+            }}
+            className="w-full h-2 bg-gray-200 rounded-lg accent-blue-500"
+          />
+
+          {/* Max slider */}
+          <input
+            type="range"
+            min={0}
+            max={200}
             value={max}
-            onChange={(e) => setMax(e.target.value)}
+            onChange={(e) => {
+              const val = e.target.value;
+              if (Number(val) >= Number(min)) setMax(val);
+            }}
+            className="w-full h-2 bg-gray-200 rounded-lg accent-blue-500"
           />
         </div>
 
